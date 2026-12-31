@@ -213,3 +213,28 @@ test('closes the command palette on Escape', async () => {
   await user.keyboard('{Escape}')
   expect(screen.queryByRole('dialog', { name: 'Command palette' })).toBeNull()
 })
+
+test('filters events and reveals a takeaway', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+
+  const eventsSection = document.getElementById('events') as HTMLElement
+  const toggle = within(eventsSection).getByRole('button', {
+    name: /Show takeaway: KubeCon \+ CloudNativeCon Europe/,
+  })
+
+  await user.click(toggle)
+
+  const panel = document.getElementById(toggle.getAttribute('aria-controls')!) as HTMLElement
+  expect(panel).toBeVisible()
+  expect(within(panel).getByText(/progressive delivery/)).toBeVisible()
+  expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  expect(
+    within(eventsSection).getByRole('button', {
+      name: /Hide takeaway: KubeCon \+ CloudNativeCon Europe/,
+    })
+  ).toBeInTheDocument()
+
+  await user.type(within(eventsSection).getByLabelText('Search events'), 'zzzz-no-match')
+  expect(within(eventsSection).getByText('// no events match this filter')).toBeVisible()
+})

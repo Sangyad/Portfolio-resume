@@ -128,7 +128,11 @@ export function ResumePage() {
 
         <Container>
           <Specialties />
-          <Experience />
+        </Container>
+
+        <Experience />
+
+        <Container>
           <Projects items={projects} />
 
           <Certificates
@@ -144,18 +148,18 @@ export function ResumePage() {
 
           <EducationSection items={education} />
           <OutsideTheIDE profile={profile} />
-
-          <Events
-            items={filteredEvents}
-            allTags={eventTags}
-            totalCount={events.length}
-            query={eventFilter.query}
-            tag={eventFilter.tag}
-            onQueryChange={eventFilter.setQuery}
-            onTagChange={eventFilter.setTag}
-            onReset={eventFilter.reset}
-          />
         </Container>
+
+        <Events
+          items={filteredEvents}
+          allTags={eventTags}
+          totalCount={events.length}
+          query={eventFilter.query}
+          tag={eventFilter.tag}
+          onQueryChange={eventFilter.setQuery}
+          onTagChange={eventFilter.setTag}
+          onReset={eventFilter.reset}
+        />
 
         <Contact />
       </main>
