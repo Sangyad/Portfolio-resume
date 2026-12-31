@@ -24,9 +24,10 @@
   position: relative;
   opacity: 0;
   transform: translateY(0.75rem);
+  /* Purposeful 150ms transition per Apple Native Experience style */
   transition:
-    opacity var(--duration-slow) var(--ease-entrance) var(--stagger, 0ms),
-    transform var(--duration-slow) var(--ease-entrance) var(--stagger, 0ms);
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
 }
 
 .revealed {

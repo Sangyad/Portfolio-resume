@@ -75,7 +75,11 @@ monochrome, airy by default, with the dark terminal theme one toggle away.
   Content-Security-Policy forbids inline scripts, so no pre-paint inline
   bootstrap was added; `nginx.conf` remains untouched per explicit instruction
 - Theme crossfade uses a transient `.theme-transition` class on `<html>`, removed
-  on the next animation frame so hover states never inherit a global transition
+  on the next animation frame so hover states never inherit a global transition;
+  the swap eases over the dedicated `--duration-crossfade` token (300ms) with
+  the entrance ease, and the dark ambient glow fades in via `--color-glow` through
+  the same transient mechanism. The slide/tilt has been removed for this cycle;
+  a pure color crossfade remains.
 - Certificate images are local files under `public/certificates/`, lazy-loaded
 - Light monochrome is the default theme; the dark terminal palette remains a
   first-class alternate reached by the existing toggle, not a deprecated mode

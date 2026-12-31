@@ -1,7 +1,6 @@
 export const THEME_STORAGE_KEY = 'rochdegote:theme'
 export const THEME_ATTRIBUTE = 'data-theme'
 export const THEME_TRANSITION_CLASS = 'theme-transition'
-
 export type Theme = 'dark' | 'light'
 
 export const DEFAULT_THEME: Theme = 'light'
