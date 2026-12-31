@@ -14,6 +14,7 @@
   --color-warning: #b45309;
   --color-danger: #b91c1c;
   --color-overlay: rgb(20 22 26 / 0.4);
+  --color-glow: rgb(0 0 0 / 0);
   --shadow-card: 0 1px 2px rgb(20 22 26 / 0.04);
   --shadow-lift: 0 18px 40px -18px rgb(20 22 26 / 0.28);
 
@@ -53,6 +54,7 @@
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 400ms;
+  --duration-crossfade: 300ms;
   --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
   --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -81,6 +83,7 @@
   --color-warning: #ffa657;
   --color-danger: #ff7b72;
   --color-overlay: rgb(1 4 9 / 0.72);
+  --color-glow: rgb(79 70 229 / 0.16);
   --shadow-card: 0 1px 2px rgb(1 4 9 / 0.4);
   --shadow-lift: 0 18px 40px -18px rgb(1 4 9 / 0.8);
   color-scheme: dark;
@@ -96,12 +99,13 @@
 :root.theme-transition *::before,
 :root.theme-transition *::after {
   transition:
-    background-color var(--duration-slow) var(--ease-standard),
-    color var(--duration-slow) var(--ease-standard),
-    border-color var(--duration-slow) var(--ease-standard),
-    fill var(--duration-slow) var(--ease-standard),
-    stroke var(--duration-slow) var(--ease-standard),
-    box-shadow var(--duration-slow) var(--ease-standard) !important;
+    background-color var(--duration-crossfade) var(--ease-entrance),
+    color var(--duration-crossfade) var(--ease-entrance),
+    border-color var(--duration-crossfade) var(--ease-entrance),
+    fill var(--duration-crossfade) var(--ease-entrance),
+    stroke var(--duration-crossfade) var(--ease-entrance),
+    opacity var(--duration-crossfade) var(--ease-entrance),
+    box-shadow var(--duration-crossfade) var(--ease-entrance) !important;
   transition-delay: 0ms !important;
 }
 

@@ -14,6 +14,27 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/*
+ * Ambient glow layer. Fades with the theme via the same transient crossfade
+ * class used for color tokens, so the glow in and out of dark mode is part of
+ * the theme swap rather than a separate animation. Anchored to the root rather
+ * than body so the slide-tilt animation (.theme-tilt) does not distort it.
+ */
+:root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 80% at 50% -10%, var(--color-glow), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--duration-crossfade) var(--ease-entrance);
+  pointer-events: none;
+}
+
+:root[data-theme='dark']::before {
+  opacity: 1;
+}
+
 a {
   color: inherit;
 }
